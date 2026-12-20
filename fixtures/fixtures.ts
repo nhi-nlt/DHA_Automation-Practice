@@ -1,9 +1,13 @@
 import { test as base } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
 import { CheckboxesPage } from "../pages/Checkboxes";
+import { DropdownPage } from "../pages/DropdownPage";
+import { MultipleOptions } from "../pages/MultipleOptions";
 type Fixtures = {
   loginPage: LoginPage;
   checkboxesPage: CheckboxesPage;
+  dropdownPage: DropdownPage;
+  multipleOptionsPage: MultipleOptions;
 };
 export const test = base.extend<Fixtures>({
   loginPage: async ({ page }, use) => {
@@ -13,6 +17,14 @@ export const test = base.extend<Fixtures>({
   checkboxesPage: async ({ page }, use) => {
     const checkboxesPage = new CheckboxesPage(page);
     await use(checkboxesPage);
+  },
+  dropdownPage: async ({ page }, use) => {
+    const dropdownPage = new DropdownPage(page);
+    await use(dropdownPage);
+  },
+  multipleOptionsPage: async ({ page }, use) => {
+    const multipleOptionsPage = new MultipleOptions(page);
+    await use(multipleOptionsPage);
   },
 });
 
