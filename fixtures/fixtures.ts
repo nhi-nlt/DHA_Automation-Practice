@@ -4,12 +4,14 @@ import { CheckboxesPage } from "../pages/Checkboxes";
 import { DropdownPage } from "../pages/DropdownPage";
 import { MultipleOptions } from "../pages/MultipleOptions";
 import { StatusCodePage } from "../pages/StatusCodePage";
+import { UploadPage } from "../pages/UploadPage";
 type Fixtures = {
   loginPage: LoginPage;
   checkboxesPage: CheckboxesPage;
   dropdownPage: DropdownPage;
   multipleOptionsPage: MultipleOptions;
   statusCodePage: StatusCodePage;
+  uploadPage: UploadPage;
 };
 export const test = base.extend<Fixtures>({
   loginPage: async ({ page }, use) => {
@@ -31,6 +33,10 @@ export const test = base.extend<Fixtures>({
   statusCodePage: async ({ page }, use) => {
     const statusCodePage = new StatusCodePage(page);
     await use(statusCodePage);
+  },
+  uploadPage: async ({ page }, use) => {
+    const uploadPage = new UploadPage(page);
+    await use(uploadPage);
   },
 });
 
