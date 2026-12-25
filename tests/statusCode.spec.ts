@@ -1,22 +1,20 @@
+import { expect } from "@playwright/test";
 import { test } from "../fixtures/fixtures";
-test("TC-006: Status Code - Verify status code functionality", async ({
-  statusCodePage,
-}) => {
+
+test("TC-006: Verify status codes", async ({ statusCodePage }) => {
+  // Step 2: Navigate to https://the-internet.herokuapp.com/status_codes
   await statusCodePage.navigateToStatusCodePage();
 
-  await statusCodePage.clickOnStatusCode("200");
-  await statusCodePage.verifyStatusCodePage("200");
-  await statusCodePage.clickHere();
+  for (const code of ["200", "301", "404", "500"]) {
+    // Click on the status code
+    await statusCodePage.clickOnStatusCode(code);
 
-  await statusCodePage.clickOnStatusCode("301");
-  await statusCodePage.verifyStatusCodePage("301");
-  await statusCodePage.clickHere();
+    // Verify "<code> status code" page appears
+    await expect(statusCodePage.contentText).toContainText(
+      `This page returned a ${code} status code.`,
+    );
 
-  await statusCodePage.clickOnStatusCode("404");
-  await statusCodePage.verifyStatusCodePage("404");
-  await statusCodePage.clickHere();
-
-  await statusCodePage.clickOnStatusCode("500");
-  await statusCodePage.verifyStatusCodePage("500");
-  await statusCodePage.clickHere();
+    // Click on "here" to go back
+    await statusCodePage.clickHere();
+  }
 });

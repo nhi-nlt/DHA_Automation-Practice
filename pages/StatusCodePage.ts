@@ -1,21 +1,28 @@
-import { Page, expect } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
+
 export class StatusCodePage {
-  constructor(private page: Page) {}
+  readonly contentText: Locator;
+  readonly hereLink: Locator;
+
+  constructor(private page: Page) {
+    this.contentText = page.locator("#content p");
+    this.hereLink = page.getByRole("link", { name: "here", exact: true });
+  }
+
   async navigateToStatusCodePage() {
     await this.page.goto("https://the-internet.herokuapp.com/status_codes");
   }
+
+  // Dynamic locator: depends on a parameter, so it can't live in the constructor
+  statusCodeLink(statusCode: string): Locator {
+    return this.page.getByRole("link", { name: statusCode, exact: true });
+  }
+
   async clickOnStatusCode(statusCode: string) {
-    await this.page
-      .getByRole("link", { name: statusCode, exact: true })
-      .click();
+    await this.statusCodeLink(statusCode).click();
   }
-  async verifyStatusCodePage(statusCode: string) {
-    const statusCodeText = this.page.locator("#content p");
-    await expect(statusCodeText).toContainText(
-      `This page returned a ${statusCode} status code.`,
-    );
-  }
+
   async clickHere() {
-    await this.page.getByRole("link", { name: "here", exact: true }).click();
+    await this.hereLink.click();
   }
 }

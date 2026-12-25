@@ -1,17 +1,19 @@
-import { Page, expect } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
+
 export class DropdownPage {
-  constructor(private page: Page) {}
+  readonly dropdown: Locator;
+  readonly selectedOption: Locator;
+
+  constructor(private page: Page) {
+    this.dropdown = page.locator("#dropdown");
+    this.selectedOption = page.locator("#dropdown option:checked");
+  }
 
   async navigateToDropdownPage() {
     await this.page.goto("https://the-internet.herokuapp.com/dropdown");
   }
 
   async selectOption(option: string) {
-    await this.page.locator("#dropdown").selectOption(option);
-  }
-
-  async verifySelectedOption(expectedValue: string) {
-    const selectedOption = this.page.locator("#dropdown option:checked");
-    await expect(selectedOption).toHaveText(expectedValue);
+    await this.dropdown.selectOption(option);
   }
 }

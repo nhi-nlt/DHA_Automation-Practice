@@ -1,23 +1,23 @@
-import { Page, expect } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
 
 export class CheckboxesPage {
   readonly page: Page;
+  readonly checkboxes: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.checkboxes = page.getByRole("checkbox");
   }
 
   async navigateToCheckboxesPage() {
     await this.page.goto("https://the-internet.herokuapp.com/checkboxes");
   }
 
-  async checkCheckbox(number: number) {
-    const checkbox = this.page.getByRole("checkbox").nth(number - 1);
-    await checkbox.check();
+  getCheckbox(number: number): Locator {
+    return this.checkboxes.nth(number - 1);
   }
 
-  async verifyCheckbox(number: number) {
-    const checkbox = this.page.getByRole("checkbox").nth(number - 1);
-    await expect(checkbox).toBeChecked();
+  async checkCheckbox(number: number) {
+    await this.getCheckbox(number).check();
   }
 }

@@ -1,24 +1,31 @@
-import { Page, expect } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
+
 export class LoginPage {
-  constructor(private page: Page) {}
+  readonly usernameInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginButton: Locator;
+  readonly flashMessage: Locator;
+
+  constructor(private page: Page) {
+    this.usernameInput = page.locator("#username");
+    this.passwordInput = page.locator("#password");
+    this.loginButton = page.locator('button[type="submit"]');
+    this.flashMessage = page.locator("#flash");
+  }
+
   async navigateToLoginPage() {
     await this.page.goto("https://the-internet.herokuapp.com/login");
   }
+
   async enterUsername(username: string) {
-    await this.page.fill("#username", username);
+    await this.usernameInput.fill(username);
   }
+
   async enterPassword(password: string) {
-    await this.page.fill("#password", password);
+    await this.passwordInput.fill(password);
   }
+
   async clickLoginButton() {
-    await this.page.click('button[type="submit"]');
-  }
-  async verifyLoginSuccess() {
-    expect(this.page.locator("#flash")).toContainText(
-      "You logged into a secure area!",
-    );
-  }
-  async verifyLoginFailure(message: string) {
-    await expect(this.page.locator("#flash")).toContainText(message);
+    await this.loginButton.click();
   }
 }
