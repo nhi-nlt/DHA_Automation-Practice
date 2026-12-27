@@ -6,6 +6,8 @@ import { MultipleOptions } from "../pages/MultipleOptions";
 import { StatusCodePage } from "../pages/StatusCodePage";
 import { UploadPage } from "../pages/UploadPage";
 import { WebTablePage } from "../pages/WebTablePage";
+import { DragAndDropPage } from "../pages/DragAndDropPage";
+import { HorizontalSliderPage } from "../pages/HorizontalSliderPage";
 type Fixtures = {
   loginPage: LoginPage;
   checkboxesPage: CheckboxesPage;
@@ -14,6 +16,8 @@ type Fixtures = {
   statusCodePage: StatusCodePage;
   uploadPage: UploadPage;
   webTablePage: WebTablePage;
+  dragAndDropPage: DragAndDropPage;
+  horizontalSliderPage: HorizontalSliderPage;
 };
 export const test = base.extend<Fixtures>({
   loginPage: async ({ page }, use) => {
@@ -43,6 +47,14 @@ export const test = base.extend<Fixtures>({
   webTablePage: async ({ page }, use) => {
     const webTable = new WebTablePage(page);
     await use(webTable);
+  },
+  dragAndDropPage: async ({ page }, use) => {
+    const dragAndDropPage = new DragAndDropPage(page);
+    await use(dragAndDropPage);
+  },
+  horizontalSliderPage: async ({ page }, use) => {
+    const horizontalSliderPage = new HorizontalSliderPage(page);
+    await use(horizontalSliderPage);
   },
 });
 
