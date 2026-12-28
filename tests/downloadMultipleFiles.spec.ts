@@ -4,14 +4,14 @@ import * as fs from "fs";
 import * as path from "path";
 
 test("TC-013: Download multiple files", async ({ downloadPage }) => {
-  const fileNames = ["hola.txt", "upload.txt"];
+  const fileNames = ["hola.txt", "test_upload.txt"];
 
   // Step 1: Open browser → Playwright opens it automatically
 
   // Step 2: Navigate to https://the-internet.herokuapp.com/download
   await downloadPage.navigateToDownloadPage();
 
-  // Step 3: For each filename in ["hola.txt", "upload.txt"]
+  // Step 3: For each filename in ["hola.txt", "test_upload.txt"]
   for (const fileName of fileNames) {
     await test.step(`Download ${fileName}`, async () => {
       const startTime = Date.now();
