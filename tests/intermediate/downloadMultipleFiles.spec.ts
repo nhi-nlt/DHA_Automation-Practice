@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "../fixtures/fixtures";
+import { test } from "../../fixtures/fixtures";
 import * as fs from "fs";
 import * as path from "path";
 

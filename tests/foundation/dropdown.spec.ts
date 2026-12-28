@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "../fixtures/fixtures";
+import { test } from "../../fixtures/fixtures";
 
 test("TC-004: Dropdown - Select single option", async ({ dropdownPage }) => {
   // Step 1: Navigate to dropdown page

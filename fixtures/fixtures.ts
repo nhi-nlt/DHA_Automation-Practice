@@ -10,6 +10,7 @@ import { DragAndDropPage } from "../pages/DragAndDropPage";
 import { HorizontalSliderPage } from "../pages/HorizontalSliderPage";
 import { ContextMenuPage } from "../pages/ContextMenuPage";
 import { DownloadPage } from "../pages/DownloadPage";
+import { BrokenImagePage } from "../pages/BrokenImagesPage";
 type Fixtures = {
   loginPage: LoginPage;
   checkboxesPage: CheckboxesPage;
@@ -22,6 +23,7 @@ type Fixtures = {
   horizontalSliderPage: HorizontalSliderPage;
   contextMenuPage: ContextMenuPage;
   downloadPage: DownloadPage;
+  brokenImagesPage: BrokenImagePage;
 };
 export const test = base.extend<Fixtures>({
   loginPage: async ({ page }, use) => {
@@ -67,6 +69,10 @@ export const test = base.extend<Fixtures>({
   downloadPage: async ({ page }, use) => {
     const downloadPage = new DownloadPage(page);
     await use(downloadPage);
+  },
+  brokenImagesPage: async ({ page }, use) => {
+    const brokenImagesPage = new BrokenImagePage(page);
+    await use(brokenImagesPage);
   },
 });
 

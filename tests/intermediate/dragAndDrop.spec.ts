@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "../fixtures/fixtures";
+import { test } from "../../fixtures/fixtures";
 
 test("TC-009: Drag and Drop - Validate drag and drop functionality", async ({
   dragAndDropPage,

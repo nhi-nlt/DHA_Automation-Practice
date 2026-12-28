@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "../fixtures/fixtures";
+import { test } from "../../fixtures/fixtures";
 
 // TC11: Right click - Context menu
 test("TC11 - Right click shows context menu alert", async ({

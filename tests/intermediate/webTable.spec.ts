@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "../fixtures/fixtures";
+import { test } from "../../fixtures/fixtures";
 
 test("TC-008: Web Table - Validate largest due person from a table", async ({
   webTablePage,

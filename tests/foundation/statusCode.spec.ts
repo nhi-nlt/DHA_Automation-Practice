@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "../fixtures/fixtures";
+import { test } from "../../fixtures/fixtures";
 
 test("TC-006: Verify status codes", async ({ statusCodePage }) => {
   // Step 2: Navigate to https://the-internet.herokuapp.com/status_codes

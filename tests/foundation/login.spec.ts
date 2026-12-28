@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "../fixtures/fixtures";
+import { test } from "../../fixtures/fixtures";
 
 test("TC-001: Verify login functionality", async ({ loginPage }) => {
   // Step 1: Navigate to login page

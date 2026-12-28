@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "../fixtures/fixtures";
+import { test } from "../../fixtures/fixtures";
 
 test("TC-003: Verify checkboxes functionality", async ({ checkboxesPage }) => {
   //Step 1: Navigate to checkboxes page
