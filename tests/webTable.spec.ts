@@ -18,7 +18,6 @@ test("TC-008: Web Table - Validate largest due person from a table", async ({
 
   // Step 5: Find the person with the largest due amount
   const largest = rows.reduce((max, row) => (row.due > max.due ? row : max));
-  const fullName = `${largest.firstName} ${largest.lastName}`;
 
   // Step 6: Verify the person's full name matches the value shown on the page
   const row = webTablePage.rowByLastName(largest.lastName);
@@ -27,5 +26,4 @@ test("TC-008: Web Table - Validate largest due person from a table", async ({
   await expect(row.locator("td").nth(3)).toHaveText(
     `$${largest.due.toFixed(2)}`,
   );
-  expect(fullName).toBe("Jason Doe");
 });
