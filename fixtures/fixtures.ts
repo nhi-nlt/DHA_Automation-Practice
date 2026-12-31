@@ -11,6 +11,7 @@ import { HorizontalSliderPage } from "../pages/HorizontalSliderPage";
 import { ContextMenuPage } from "../pages/ContextMenuPage";
 import { DownloadPage } from "../pages/DownloadPage";
 import { BrokenImagePage } from "../pages/BrokenImagesPage";
+import { TodoMvcPage } from "../pages/TodoMvcPage";
 type Fixtures = {
   loginPage: LoginPage;
   checkboxesPage: CheckboxesPage;
@@ -24,6 +25,7 @@ type Fixtures = {
   contextMenuPage: ContextMenuPage;
   downloadPage: DownloadPage;
   brokenImagesPage: BrokenImagePage;
+  todoMvcPage: TodoMvcPage;
 };
 export const test = base.extend<Fixtures>({
   loginPage: async ({ page }, use) => {
@@ -73,6 +75,10 @@ export const test = base.extend<Fixtures>({
   brokenImagesPage: async ({ page }, use) => {
     const brokenImagesPage = new BrokenImagePage(page);
     await use(brokenImagesPage);
+  },
+  todoMvcPage: async ({ page }, use) => {
+    const todoMvcPage = new TodoMvcPage(page);
+    await use(todoMvcPage);
   },
 });
 
